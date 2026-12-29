@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy-950: #0b2026;
+  --navy-900: #1b3139;
+  --navy-800: #28424c;
+  --slate-600: #526269;
+  --slate-500: #64757c;
+  --border-subtle: #dce0e2;
+  --border-strong: #c5ccd0;
+  --surface-white: #ffffff;
+  --surface-subtle: #f4f5f6;
+  --surface-tint: #eef1f2;
+  --lava-500: #ff3621;
+  --lava-600: #d12b17;
+  --lava-700: #b02110;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-slate-600: var(--slate-600);
+  --color-slate-500: var(--slate-500);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-surface-white: var(--surface-white);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-tint: var(--surface-tint);
+  --color-lava-500: var(--lava-500);
+  --color-lava-600: var(--lava-600);
+  --color-lava-700: var(--lava-700);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-white);
+  color: var(--navy-900);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: rgba(27, 49, 57, 0.12);
+}
+
+a,
+button {
+  touch-action: manipulation;
 }
