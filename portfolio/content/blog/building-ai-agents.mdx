@@ -1,0 +1,51 @@
+---
+title: "Building Reliable AI Agents for Data Engineering Workflows"
+description: "Practical patterns for tool contracts, bounded execution loops, and deterministic verification when wiring LLM agents into enterprise data pipelines."
+date: "2026-12-20"
+category: "AI Engineering"
+tags: ["ai-agents", "python", "llm", "data-engineering"]
+---
+
+Most agent prototypes look impressive on a single happy path and break the moment they encounter a flaky schema, an ambiguous column name, or a rate-limited warehouse endpoint. Treating an agent like a production data pipeline—with strict contracts, explicit state, and bounded retries—changes everything.
+
+## Start With Narrow, Typed Tool Contracts
+
+Instead of handing an LLM arbitrary SQL execution or shell access, expose small, deterministic tools with explicit input schemas and clear error messages.
+
+```python
+from dataclasses import dataclass
+from typing import Literal
+
+@dataclass(frozen=True)
+class TableCheckResult:
+    table: str
+    status: Literal["ok", "missing", "stale"]
+    row_count: int
+    last_updated_iso: str
+
+def inspect_delta_table(catalog: str, schema: str, table: str) -> TableCheckResult:
+    """Read-only metadata check before any transformation step runs."""
+    fqn = f"{catalog}.{schema}.{table}"
+    # Query Unity Catalog information_schema or DESCRIBE DETAIL here
+    return TableCheckResult(
+        table=fqn,
+        status="ok",
+        row_count=142_850,
+        last_updated_iso="2026-12-20T04:15:00Z",
+    )
+```
+
+> Reliability in an agentic workflow rarely comes from a longer prompt. It comes from making invalid actions impossible to express through the tool interface.
+
+## Guardrails That Matter in Production
+
+When deploying agents alongside Databricks or warehouse jobs, four guardrails eliminate most failure modes:
+
+- **Bounded step budgets**: Cap tool calls per run and fail fast with structured diagnostics when the budget is reached.
+- **Read-only discovery first**: Separate schema inspection from write operations so every plan can be audited before execution.
+- **Deterministic validation**: Run `sqlfluff`, schema assertions, or dry-run `EXPLAIN` checks outside the model rather than asking the model to grade itself.
+- **Structured telemetry**: Log prompt version, tool inputs, latency, and token usage to a Delta table for repeatable evaluation.
+
+## Putting It Together
+
+Keep the orchestration loop boring and observable. Let the model reason over ambiguity—like mapping messy business definitions to candidate tables—and let typed Python and SQL handle every deterministic invariant.

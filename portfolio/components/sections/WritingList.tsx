@@ -1,7 +1,23 @@
-import { WRITING_PREVIEWS } from "@/data/portfolio";
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { getAllPosts } from "@/lib/blog";
+
+function formatIsoDate(isoDate: string): string {
+  const parsed = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) {
+    return isoDate;
+  }
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
+}
 
 export function WritingList() {
+  const latestPosts = getAllPosts().slice(0, 3);
+
   return (
     <section
       id="writing"
@@ -17,20 +33,24 @@ export function WritingList() {
               Engineering Notes
             </h2>
           </div>
-          <p className="font-mono text-xs text-slate-500">
-            MDX articles &amp; architecture notes
-          </p>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-navy-900 transition-colors hover:text-lava-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lava-600 rounded-sm"
+          >
+            <span>View all articles</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
         <ul className="mt-8 divide-y divide-border-subtle border-y border-border-subtle">
-          {WRITING_PREVIEWS.map((post) => (
+          {latestPosts.map((post) => (
             <li key={post.slug}>
-              <a
-                href={post.href}
-                className="group grid grid-cols-1 gap-2 py-6 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lava-600 focus-visible:ring-offset-2 rounded-sm"
+              <Link
+                href={`/blog/${post.slug}`}
+                className="group grid grid-cols-1 gap-2 py-6 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lava-600 rounded-sm"
               >
                 <div className="flex items-center gap-3 font-mono text-xs tabular-nums text-slate-500 sm:col-span-3 sm:flex-col sm:items-start sm:gap-1">
-                  <time dateTime={post.date}>{post.date}</time>
+                  <time dateTime={post.date}>{formatIsoDate(post.date)}</time>
                   <span>{post.readingTime}</span>
                 </div>
 
@@ -40,14 +60,14 @@ export function WritingList() {
                       {post.title}
                     </h3>
                     <span className="shrink-0 font-mono text-[11px] text-slate-500">
-                      {post.tag}
+                      {post.category}
                     </span>
                   </div>
                   <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                    {post.summary}
+                    {post.description}
                   </p>
                 </div>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
