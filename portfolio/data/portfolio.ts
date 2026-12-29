@@ -49,16 +49,6 @@ export interface CertificationItem {
   verifyUrl?: string;
 }
 
-export interface ArticlePreview {
-  slug: string;
-  title: string;
-  date: string;
-  readingTime: string;
-  summary: string;
-  tag: string;
-  href: string;
-}
-
 export interface SocialLink {
   label: "GitHub" | "LinkedIn" ;
   href: string;
@@ -73,8 +63,8 @@ export const SITE_CONFIG = {
   subheadline:
     "I build data engineering solutions that drive business impact.",
   bio: "Senior Data Engineer with 8+ years of experience owning data platforms end to end—from stakeholder discovery and medallion lakehouse architecture to production CI/CD and analytics delivery. I care about reliable pipelines, clean developer workflows, and making complex enterprise data dependable.",
-  resumeHref: "#about",
-  contactHref: "#contact",
+  resumeHref: "/#about",
+  contactHref: "/#contact",
   // Update with your preferred contact email or form route before deploying
   emailHref: "mailto:sabarinesanss@gmail.com",
   emailLabel: "Send email",
@@ -83,9 +73,9 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Articles", href: "#writing" },
+  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Articles", href: "/blog" },
   /** Drop your PDF at portfolio/public/resume.pdf */
   { label: "Resume", href: "/resume.pdf", external: true },
 ];
@@ -201,39 +191,6 @@ export const CERTIFICATIONS: readonly CertificationItem[] = [
     issuer: "Microsoft",
     year: "2025",
     credentialCode: "DP-203 · Renewed 2025",
-  },
-];
-
-export const WRITING_PREVIEWS: readonly ArticlePreview[] = [
-  {
-    slug: "medallion-monorepo-asset-bundles",
-    title: "Structuring Multi-Project Medallion Pipelines with Databricks Asset Bundles",
-    date: "2026-02",
-    readingTime: "7 min read",
-    summary:
-      "Patterns for organizing shared transformations, Unity Catalog governance, and environment promotion inside one repository.",
-    tag: "Databricks",
-    href: "#contact",
-  },
-  {
-    slug: "stacked-prs-data-engineering",
-    title: "Keeping Data Pipeline Reviews Small with GitHub Stacked PRs",
-    date: "2026-01",
-    readingTime: "5 min read",
-    summary:
-      "How breaking schema changes, transformations, and workflow wiring into stacked branches speeds up reviews and reduces merge friction.",
-    tag: "Workflows",
-    href: "#contact",
-  },
-  {
-    slug: "rust-parquet-automotive-traces",
-    title: "Parsing Automotive Trace Logs into Parquet with Rust and GitHub Actions",
-    date: "2025-11",
-    readingTime: "6 min read",
-    summary:
-      "Notes on turning raw Vector CANoe traces into typed, query-ready Parquet files as part of an automated CI pipeline.",
-    tag: "Rust & Parquet",
-    href: "#contact",
   },
 ];
 

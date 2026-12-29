@@ -1,0 +1,49 @@
+---
+title: "Structuring Multi-Project Medallion Pipelines with Databricks Asset Bundles"
+description: "How to organize Bronze, Silver, and Gold transformations, Unity Catalog governance, and CI/CD promotion cleanly inside a single monorepo."
+date: "2026-11-18"
+category: "Data Engineering"
+tags: ["databricks", "unity-catalog", "delta-lake", "asset-bundles"]
+---
+
+As data teams grow past two or three Databricks projects, ad-hoc workspace notebooks and manual job definitions quickly drift across dev, staging, and production. Databricks Asset Bundles (DABs) paired with a clean monorepo layout bring software engineering discipline back to lakehouse delivery.
+
+## Why a Shared Monorepo Structure Works
+
+Keeping shared ingestion utilities, data quality checks, and bundle definitions together lets every project inherit the same Unity Catalog naming conventions and alerting defaults.
+
+```yaml
+# databricks.yml
+bundle:
+  name: lakehouse_pricing_pipeline
+
+variables:
+  catalog:
+    description: Target Unity Catalog name
+    default: dev_pricing
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: dev_pricing
+  prod:
+    mode: production
+    variables:
+      catalog: prod_pricing
+```
+
+> A good bundle template makes the compliant path—Unity Catalog grants, cluster policies, and failure alerts—the easiest path for every engineer on the team.
+
+## Layer Responsibilities Across Bronze, Silver, and Gold
+
+Clear layer boundaries keep transformations small, testable, and easy to review in stacked pull requests:
+
+1. **Bronze**: Append-only raw ingestion with source metadata (`_ingested_at`, `_source_file`) and zero business filtering.
+2. **Silver**: Schema enforcement, deduplication, type casting, and conformed domain keys validated by automated PySpark tests.
+3. **Gold**: Curated star-schema tables and aggregated metrics tuned for BI tools like Power BI with predictable SLA alerts.
+
+## Shipping Smaller Changes Faster
+
+Combine `databricks bundle validate` in GitHub Actions with stacked PRs: land the schema contract first, the Silver transformation second, and the job schedule last. Every diff stays readable and rollbacks stay surgical.
